@@ -1,9 +1,31 @@
 var webpack = require('webpack');
-var path = require('path');
-const merge = require("webpack-merge");
-const commonConfig = require("../webpack.common");
 
-const devConfig = {
+module.exports = {
+  mode: 'development',
+  module: {
+    rules: [
+      {
+        test: /\.js$/,
+        exclude: /(node_modules)/,
+        use: {
+          loader: "babel-loader",
+          options: {
+            presets: [
+              [
+                "babel-preset-env",
+                {
+                  "targets": {
+                    "browsers": ["last 2 versions", "ie >= 11"]
+                  },
+                }
+              ],
+              "react"
+            ]
+          }
+        }
+      }
+    ]
+  },
   mode: 'development',
   devtool: "source-map",
   entry: {
@@ -22,4 +44,3 @@ const devConfig = {
     port: 8080,
   }
 };
-module.exports = merge(commonConfig, devConfig, { mode: 'development' });
