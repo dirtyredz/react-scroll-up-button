@@ -50,7 +50,7 @@
       "src/*.{js,jsx}"
     ]
   },
-  "author": "Dirtyredz | David McCLain <7119499+dirtyredz@users.noreply.github.com>",
+  "author": "Dirtyredz | David McCLain",
   "license": "MIT",
   "repository": {
     "type": "git",
